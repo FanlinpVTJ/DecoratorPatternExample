@@ -11,4 +11,9 @@ public class DefaultDamageComponent : DamageComponent
     {
         return _damage;
     }
+
+    public override void BuildReport(DamageCalculationReport report)
+    {
+        report.AddStep("Base damage", 0f, _damage, "Start value");
+    }
 }

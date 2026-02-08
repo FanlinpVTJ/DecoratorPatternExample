@@ -8,8 +8,18 @@ public class AddFixedDamageDecorator : DamageDecorator
 
     }
 
-    public override float GetDamage()
+    protected override float ApplyModifier(float currentDamage)
     {
-        return _addDamage + base.GetDamage();
+        return currentDamage + _addDamage;
+    }
+
+    protected override string GetStepName()
+    {
+        return "Add fixed damage";
+    }
+
+    protected override string GetStepDetails(float before, float after)
+    {
+        return "+" + _addDamage.ToString("0.##");
     }
 }
